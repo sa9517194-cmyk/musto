@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musto</title>
+<meta name="description" content="Personal website of Musto. Introduction, interests and contact details.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: left-aligned oversized name, then label-and-content rows that stack on phones. */
+:root {
+  color-scheme: light;
+  --bg: #F1F4F6;
+  --surface: #FFFFFF;
+  --fg: #12202B;
+  --muted: #53636F;
+  --line: #D5DDE3;
+  --accent: #0B6E69;
+  --accent-fg: #FFFFFF;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0D1519;
+    --surface: #152127;
+    --fg: #E7EEF2;
+    --muted: #9DB0BB;
+    --line: #263640;
+    --accent: #4FD1C5;
+    --accent-fg: #06201E;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  padding-block: 40px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+
+header { display: flex; flex-direction: column; gap: 20px; padding-top: 24px; }
+.eyebrow { font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4.5rem, 20vw, 10rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  margin: 0;
+  color: var(--fg);
+}
+h1 .dot { color: var(--accent); }
+.lead { font-size: clamp(1.15rem, 3.4vw, 1.45rem); line-height: 1.5; max-width: 34ch; margin: 0; text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-block;
+  font: 600 16px/1 var(--font-body);
+  padding: 14px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid var(--accent);
+}
+.btn-primary { background: var(--accent); color: var(--accent-fg); }
+.btn-ghost { background: transparent; color: var(--accent); }
+.btn:focus-visible, .copy:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+
+.row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 12px 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.row h2 { font-family: var(--font-display); font-size: 1rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.row p { margin: 0 0 14px; max-width: 60ch; }
+.row p:last-child { margin-bottom: 0; }
+
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.tags li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 500; }
+
+.contact-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; max-width: 460px; }
+.contact-label { font-size: 14px; color: var(--muted); }
+.phone { font-family: var(--font-display); font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 700; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; user-select: all; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.copy { font: 600 15px/1 var(--font-body); padding: 12px 16px; border-radius: 8px; border: 2px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+.status { font-size: 14px; color: var(--muted); min-height: 1.4em; }
+
+footer { border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 640px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .copy { transition: transform 0.15s ease; }
+  .btn:hover, .copy:hover { transform: translateY(-2px); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Personal website</span>
+    <h1>Musto<span class="dot">.</span></h1>
+    <p class="lead">Hi, I'm Musto. Welcome to my website. This is where you can learn a little about me and get in touch.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#contact">Contact me</a>
+      <a class="btn btn-ghost" href="#about">About me</a>
+    </div>
+  </header>
+
+  <main class="wrap" style="gap:40px">
+    <section class="row" id="about">
+      <h2>About</h2>
+      <div>
+        <p>I am Musto. I enjoy learning new skills online and turning ideas into something real.</p>
+        <p>I am working on building my skills step by step and I am open to new work and new friends.</p>
+      </div>
+    </section>
+
+    <section class="row" id="interests">
+      <h2>Interests</h2>
+      <ul class="tags">
+        <li>Graphic design</li>
+        <li>Building websites</li>
+        <li>Online marketing</li>
+        <li>Learning new skills</li>
+      </ul>
+    </section>
+
+    <section class="row" id="contact">
+      <h2>Contact</h2>
+      <div class="contact-card">
+        <span class="contact-label">Phone and WhatsApp</span>
+        <span class="phone" id="phone">0355 4267214</span>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="https://wa.me/923554267214" target="_blank" rel="noopener">Message on WhatsApp</a>
+          <button class="copy" id="copy" type="button">Copy number</button>
+        </div>
+        <span class="status" id="status" role="status"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; <span id="year">2026</span> Musto</footer>
+</div>
+
+<script>
+(function () {
+  var number = "03554267214";
+  var status = document.getElementById("status");
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("copy").addEventListener("click", function () {
+    function selectIt() {
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(document.getElementById("phone"));
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      } catch (e) {}
+      status.textContent = "Number selected. Copy it from your device menu.";
+    }
+    try {
+      navigator.clipboard.writeText(number).then(function () {
+        status.textContent = "Number copied.";
+      }, selectIt);
+    } catch (e) {
+      selectIt();
+    }
+  });
+})();
+</script>
+</body>
+</html>
